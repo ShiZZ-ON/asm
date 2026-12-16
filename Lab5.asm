@@ -1,32 +1,36 @@
 .data
-    a dd 25
-    b dd 25
-
+    a dd 10
+    b dd 5
+.data?
+    X dd ?
 .code
 main proc
 begin_if:
     mov eax, a
     cmp eax, b
-    je  do_if_equal
-    jg  do_if_greater
+    je do_if
+    jg end_if
 
     mov eax, b
     sub eax, 9
+    mov ebx, a
     cdq
-    idiv a
-    jmp end_prog
+    idiv ebx
+    mov X, eax
+    ret
 
-do_if_equal:
+do_if:
     mov eax, 8
-    jmp end_prog
+    mov X, eax
+    ret
 
-do_if_greater:
+end_if:
     mov eax, a
+    mov ebx, b
     cdq
-    idiv b
+    idiv ebx
     add eax, 2
-
-end_prog:
+    mov X, eax
     ret
 main endp
-end main
+end
