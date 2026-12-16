@@ -1,29 +1,34 @@
 .data
-b dw 8
-d dd 12
-a dd 16
+    a dd 10
+    b dd 4
+    c dd 6
 .data?
-t dd ?
-.code 
+    t dd ?
+.code
 main proc
-	mov eax, a
-	imul dword ptr b
-	mov ebx, d
-	sar ebx, 1
-	add eax, ebx
-	mov t, eax
 
-	mov eax, d
-	shl eax, 2
-	movsx ebx, b
-	sub eax, ebx
-	add eax, 1
-	mov ebx, eax
+    mov eax, b
+    imul a
+    mov t, eax
 
-	mov eax, t
-	cdq
-	idiv ebx
+    mov eax, c
+    mov ebx, 2
+    cdq
+    idiv ebx
 
-	ret
+    add eax, t
+    mov t, eax
+
+    mov eax, 4
+    imul c
+    sub eax, b
+    add eax, 1
+    mov ebx, eax
+
+    mov eax, t
+    cdq
+    idiv ebx
+
+    ret
 main endp
 end
